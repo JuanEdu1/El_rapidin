@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\ardil\Documents\Antigravity\app.py", line 1, in <module>
+    from flask import Flask, render_template
+  File "C:\Users\ardil\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\__init__.py", line 6, in <module>
+    from .app import Flask as Flask
+  File "C:\Users\ardil\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py", line 14, in <module>
+    import click
+  File "C:\Users\ardil\AppData\Local\Programs\Python\Python313\Lib\site-packages\click\__init__.py", line 10, in <module>
+    from .core import Argument as Argument
+ModuleNotFoundError: No module named 'click.core'
