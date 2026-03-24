@@ -1,0 +1,83 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}GF WEB STUDIO{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="bg-white text-blue-dark">
+  <nav class="navbar navbar-expand-lg bg-white border-bottom">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}" aria-label="GF WEB STUDIO">
+        <img src="{% static 'img/WEB ESTUDIO LOGO.jpg' %}" alt="GF WEB STUDIO logo" class="me-2">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'services' %}">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'portfolio' %}">Portafolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-md-4">
+          <h5 class="footer-title">CONTACTO</h5>
+          <p class="footer-line"><img src="{% static 'img/icon-location.svg' %}" alt="" class="footer-icon"> Villavicencio, Meta, Colombia</p>
+          <p class="footer-line"><img src="{% static 'img/icon-location.svg' %}" alt="" class="footer-icon"> Ubicaciones: Villavicencio · Restrepo · Cumaral · Acacías</p>
+          <p class="footer-line"><img src="{% static 'img/icon-phone.svg' %}" alt="" class="footer-icon"> <a href="tel:+573208583991">+57 320 858 3991</a></p>
+          <p class="footer-line"><img src="{% static 'img/icon-email.svg' %}" alt="" class="footer-icon"> <a href="mailto:studiowebgf@gmail.com">studiowebgf@gmail.com</a></p>
+        </div>
+
+        <div class="col-md-4 text-center">
+          <h5 class="footer-title">SÍGUENOS</h5>
+          <div class="socials d-flex justify-content-center align-items-center mt-3">
+            <a class="social" href="https://www.facebook.com/share/18U651u38e/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook">
+              <img src="{% static 'img/facebook.png' %}" alt="Facebook" class="social-icon-img">
+            </a>
+            <a class="social" href="https://www.instagram.com/gfwebstudio" target="_blank" rel="noopener" aria-label="Instagram">
+              <img src="{% static 'img/instagram.png' %}" alt="Instagram" class="social-icon-img">
+            </a>
+            <a class="social" href="https://wa.me/message/LBE5AC6DJNEZD1" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <img src="{% static 'img/whatsapp.png' %}" alt="WhatsApp" class="social-icon-img">
+            </a>
+            <a class="social" href="https://www.tiktok.com/@gfwebstudio" target="_blank" rel="noopener" aria-label="TikTok">
+              <img src="{% static 'img/tiktok.png' %}" alt="TikTok" class="social-icon-img">
+            </a>
+          </div>
+          <div class="mt-2">
+            <small class="text-muted">Facebook · Instagram · WhatsApp · TikTok</small>
+          </div>
+        </div>
+
+        <div class="col-md-4 text-md-end">
+          <h5 class="footer-title">INFORMACIÓN</h5>
+          <p class="footer-line"><a href="#">Preguntas frecuentes</a></p>
+          <p class="footer-line"><a href="#">Políticas y condiciones</a></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom text-center mt-4">
+        <small class="text-muted">© {% now "Y" %} GF WEB STUDIO — Todos los derechos reservados.</small>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
