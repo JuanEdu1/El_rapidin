@@ -3,13 +3,18 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description"
+        content="Hamburguesas y combos a domicilio en Restrepo - Meta. Arma tu pedido y envíalo por WhatsApp en segundos.">
+    <meta name="theme-color" content="#FFFBF5">
     <title>El Rapidin Express | Comidas Rápidas sin salir de casa</title>
+    <link rel="icon" href="Rapidin/Logo a color el rapidin.png">
+    <script>document.documentElement.classList.add('js');</script>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap"
         rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -18,111 +23,117 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#menu">Saltar al menú</a>
 
-    <!-- Header -->
-    <header id="header">
+    <!-- Header: material translúcido, el contenido pasa por debajo -->
+    <header id="header" class="site-header">
         <div class="container nav-container">
-            <a href="#" class="logo" style="gap: 12px;">
-                <img src="Rapidin/Logo a color el rapidin.png" alt="El Rapidin Logo"
-                    style="height: 45px; width: 45px; border-radius: 50%; object-fit: cover;">
-                El Rapidin Express
+            <a href="#inicio" class="logo">
+                <img src="Rapidin/Logo a color el rapidin.png" alt="" class="logo-img" width="44" height="44">
+                <span>El Rapidin <span class="logo-accent">Express</span></span>
             </a>
-            <ul class="nav-links">
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#menu">Nuestro Menú</a></li>
-                <li><a href="#info">Cobertura y Horarios</a></li>
-            </ul>
-            <div class="cart-icon-container" id="cart-icon">
-                <i class="fa-solid fa-basket-shopping"></i>
-                <div class="cart-badge" id="cart-badge">0</div>
-            </div>
+            <nav aria-label="Principal">
+                <ul class="nav-links">
+                    <li><a href="#menu">Menú</a></li>
+                    <li><a href="#info">Horarios y cobertura</a></li>
+                </ul>
+            </nav>
+            <button class="cart-button" id="cart-icon" type="button" aria-controls="cart-sidebar"
+                aria-expanded="false" aria-label="Abrir pedido, vacío">
+                <i class="fa-solid fa-basket-shopping" aria-hidden="true"></i>
+                <span class="cart-badge" id="cart-badge" hidden>0</span>
+            </button>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="inicio">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-badge">Hamburguesas sin salir de casa 🛵</div>
-                <h1>Calma esos antojos con <span>El Rapidin Express</span></h1>
-                <p>Las mejores hamburguesas encombadas de Restrepo - Meta, calientes y directo a tu casa. ¿Qué vas a
-                    pedir hoy?
-                </p>
-                <div class="hero-buttons">
-                    <a href="#menu" class="btn btn-primary">Ver Menú y Pedir</a>
-                    <a href="#info" class="btn btn-secondary"><i class="fa-brands fa-whatsapp"></i> Contáctanos</a>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="inicio">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="hero-badge">Hamburguesas sin salir de casa 🛵</span>
+                    <h1>Calma esos antojos con <span>El Rapidin Express</span></h1>
+                    <p>Las mejores hamburguesas encombadas de Restrepo - Meta, calientes y directo a tu casa. ¿Qué vas
+                        a pedir hoy?</p>
+                    <div class="hero-buttons">
+                        <a href="#menu" class="btn btn-primary">Ver menú y pedir</a>
+                        <a href="https://wa.me/573104323019" target="_blank" rel="noopener"
+                            class="btn btn-secondary"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                            Escríbenos</a>
+                    </div>
+                </div>
+                <div class="hero-media">
+                    <img src="Rapidin/IMG PRINCIPAL.jpeg" alt="Hamburguesa El Supremo con papas fritas"
+                        class="hero-image" width="560" height="560" fetchpriority="high">
                 </div>
             </div>
-        </div>
-        <!-- Imagen representativa de hamburguesa con fondo transparente o renderizada chula -->
-        <img src="Rapidin/IMG PRINCIPAL.jpeg" alt="Hamburguesa La Suprema" class="hero-image"
-            style="border-radius: 50%; object-fit: cover; width: 600px; height: 600px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); border: 15px solid white;">
-    </section>
+        </section>
 
-    <!-- Menu Section -->
-    <section class="menu-section" id="menu">
-        <div class="container">
-            <div class="section-header animate-up">
-                <h2>Explora Nuestro Menú</h2>
-                <p>Selecciona tus favoritos, añádelos al carrito y haz tu pedido rápido y fácil a través de WhatsApp.
-                </p>
-            </div>
-
-            <div class="category-filters animate-up">
-                <button class="filter-btn" data-filter="combos">Combos</button>
-            </div>
-            <div class="menu-grid" id="menu-grid">
-                <!-- Productos inyectados por JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Info / Coverage Section -->
-    <section class="info-section" id="info">
-        <div class="container">
-            <div class="section-header animate-up" style="color: white;">
-                <h2 style="color: white;">Información de Servicio</h2>
-                <p style="color: rgba(255,255,255,0.8);">Estamos listos para llevarte el mejor sabor directamente a tu
-                    puerta.</p>
-            </div>
-
-            <div class="info-grid animate-up">
-                <div class="info-card">
-                    <i class="fa-regular fa-clock"></i>
-                    <h3>Horarios de Atención</h3>
-                    <p>Lunes a Jueves: 5:00 PM - 11:30 PM<br>Viernes a Domingo: 4:00 PM - 1:00 AM<br>Festivos: Servicio
-                        normal</p>
+        <!-- Menu Section -->
+        <section class="menu-section" id="menu">
+            <div class="container">
+                <div class="section-header animate-up">
+                    <h2>Explora nuestro menú</h2>
+                    <p>Toca un combo, personalízalo y envía tu pedido por WhatsApp en segundos.</p>
                 </div>
-                <div class="info-card">
-                    <i class="fa-solid fa-motorcycle"></i>
-                    <h3>Zona de Cobertura</h3>
-                    <p>Entregamos en toda la zona centro, norte y sur de la ciudad. El costo del domicilio varía según
-                        tu ubicación (se indicará al confirmar por WhatsApp).</p>
+
+                <div class="category-filters" id="category-filters" role="group" aria-label="Categorías" hidden>
                 </div>
-                <div class="info-card">
-                    <i class="fa-solid fa-mobile-screen"></i>
-                    <h3>Contacto Directo</h3>
-                    <p>WhatsApp: +57 310 432 3019<br>Instagram: @Elrapidin_express<br>¡Atención rápida y personalizada!
-                    </p>
+                <div class="menu-grid" id="menu-grid">
+                    <!-- Productos inyectados por JS -->
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- Info / Coverage Section -->
+        <section class="info-section" id="info">
+            <div class="container">
+                <div class="section-header section-header--light animate-up">
+                    <h2>Información de servicio</h2>
+                    <p>Estamos listos para llevarte el mejor sabor directamente a tu puerta.</p>
+                </div>
+
+                <div class="info-grid animate-up">
+                    <div class="info-card">
+                        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                        <h3>Horarios de atención</h3>
+                        <p>Lunes a jueves: 5:00 PM - 11:30 PM<br>Viernes a domingo: 4:00 PM - 1:00 AM<br>Festivos:
+                            servicio normal</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa-solid fa-motorcycle" aria-hidden="true"></i>
+                        <h3>Zona de cobertura</h3>
+                        <p>Hacemos entregas en el casco urbano de Restrepo - Meta. El costo del domicilio varía según
+                            tu ubicación (se indicará al confirmar por WhatsApp).</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+                        <h3>Contacto directo</h3>
+                        <p>WhatsApp: <a href="https://wa.me/573104323019" target="_blank" rel="noopener">+57 310 432
+                                3019</a><br>Instagram: <a href="https://instagram.com/Elrapidin_express"
+                                target="_blank" rel="noopener">@Elrapidin_express</a><br>¡Atención rápida y
+                            personalizada!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- Footer -->
     <footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-logo">
-                    <i class="fa-solid fa-burger"></i> El Rapidin Express
+                    <i class="fa-solid fa-burger" aria-hidden="true"></i> El Rapidin Express
                 </div>
                 <p>Comida rápida de calidad, hecha con amor y entregada en tiempo récord. El hambre no espera, nosotros
                     tampoco.</p>
                 <div class="social-links">
-                    <a href="https://instagram.com/Elrapidin_express" target="_blank"><i
-                            class="fa-brands fa-instagram"></i></a>
-                    <a href="https://wa.me/573104323019" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
-                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://instagram.com/Elrapidin_express" target="_blank" rel="noopener"
+                        aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/573104323019" target="_blank" rel="noopener" aria-label="WhatsApp"><i
+                            class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
                 </div>
             </div>
             <div class="copyright">
@@ -131,20 +142,27 @@
         </div>
     </footer>
 
-    <!-- Cart Overlay & Sidebar -->
-    <div class="cart-overlay" id="cart-overlay"></div>
-    <div class="cart-sidebar" id="cart-sidebar">
-        <div class="cart-header">
-            <h3><i class="fa-solid fa-basket-shopping"></i> Tu Pedido</h3>
-            <button class="btn-close" id="btn-close-cart"><i class="fa-solid fa-xmark"></i></button>
+    <!-- Barra de pedido (solo móvil): acceso al carrito siempre a mano del pulgar -->
+    <button class="cart-bar" id="cart-bar" type="button" aria-controls="cart-sidebar" hidden>
+        <span class="cart-bar-count" id="cart-bar-count">0</span>
+        <span class="cart-bar-label">Ver pedido</span>
+        <span class="cart-bar-total" id="cart-bar-total">$0</span>
+    </button>
+
+    <!-- Carrito: panel lateral en escritorio, hoja inferior arrastrable en móvil -->
+    <div class="scrim" id="cart-overlay" hidden></div>
+    <aside class="sheet cart-sheet" id="cart-sidebar" role="dialog" aria-modal="true" aria-labelledby="cart-title"
+        tabindex="-1" hidden>
+        <div class="sheet-header cart-header sheet-drag-area" id="cart-drag-area">
+            <div class="sheet-grabber" aria-hidden="true"></div>
+            <div class="sheet-header-row">
+                <h3 id="cart-title"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i> Tu pedido</h3>
+                <button class="btn-close" id="btn-close-cart" type="button" aria-label="Cerrar pedido"><i
+                        class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            </div>
         </div>
         <div class="cart-body" id="cart-items-container">
-            <!-- Items del carrito, estado vacío por defecto -->
-            <div class="cart-empty">
-                <i class="fa-solid fa-cart-arrow-down"></i>
-                <p>Tu carrito está vacío</p>
-                <p style="font-size: 14px;">¡Agrega algo delicioso del menú!</p>
-            </div>
+            <!-- Items del carrito, renderizados por JS -->
         </div>
         <div class="cart-footer">
             <div class="cart-summary">
@@ -157,32 +175,41 @@
                     <span><i>Por calcular</i></span>
                 </div>
                 <div class="summary-total">
-                    <span>Total Estimado</span>
+                    <span>Total estimado</span>
                     <span id="cart-total">$0</span>
                 </div>
             </div>
-            <button class="btn-whatsapp" id="btn-checkout">
-                <i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp
+            <button class="btn-whatsapp" id="btn-checkout" type="button" disabled>
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pedir por WhatsApp
             </button>
         </div>
-    </div>
+    </aside>
 
-    <!-- Customization Modal Overlay -->
-    <div class="custom-modal-overlay" id="custom-modal-overlay"></div>
-    <!-- Customization Modal -->
-    <div class="custom-modal" id="custom-modal">
-        <div class="modal-header">
-            <h3 id="modal-title">Personaliza tu Hamburguesa</h3>
-            <button class="btn-close" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+    <!-- Personalización: diálogo que nace del combo tocado (escritorio) u hoja inferior (móvil) -->
+    <div class="scrim scrim--modal" id="custom-modal-overlay" hidden></div>
+    <div class="sheet custom-modal" id="custom-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+        tabindex="-1" hidden>
+        <div class="sheet-header modal-header sheet-drag-area" id="modal-drag-area">
+            <div class="sheet-grabber" aria-hidden="true"></div>
+            <div class="sheet-header-row">
+                <div class="modal-heading">
+                    <p class="modal-eyebrow" id="modal-step-label">Paso 1 de 2</p>
+                    <h3 id="modal-title">Personaliza tu hamburguesa</h3>
+                </div>
+                <button class="btn-close" id="btn-close-modal" type="button" aria-label="Cerrar personalización"><i
+                        class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            </div>
+            <div class="modal-progress" id="modal-progress" data-step="1" aria-hidden="true"><span></span><span></span>
+            </div>
         </div>
 
-        <div class="modal-body">
+        <div class="modal-body" id="modal-body">
             <!-- Step 1 -->
             <div class="modal-step active" id="modal-step-1">
-                <p class="modal-subtitle">Paso 1: ¿Cómo la prefieres?</p>
+                <p class="modal-subtitle">¿Cómo la prefieres?</p>
 
-                <div class="custom-section">
-                    <h4>Ingredientes (marcados por defecto)</h4>
+                <fieldset class="custom-section">
+                    <legend>Ingredientes <small>(marcados por defecto)</small></legend>
                     <label class="custom-checkbox">
                         <input type="checkbox" name="ingredient" value="Queso" checked>
                         <span>Queso</span>
@@ -203,10 +230,10 @@
                         <input type="checkbox" name="ingredient" value="Piña caramelizada" checked>
                         <span>Piña caramelizada</span>
                     </label>
-                </div>
+                </fieldset>
 
-                <div class="custom-section">
-                    <h4>Salsas (opcional)</h4>
+                <fieldset class="custom-section">
+                    <legend>Salsas <small>(opcional)</small></legend>
                     <label class="custom-checkbox">
                         <input type="checkbox" name="sauce" value="Salsa rosada">
                         <span>Salsa rosada</span>
@@ -231,12 +258,14 @@
                         <input type="checkbox" id="sin-salsas" value="Sin salsas">
                         <span>Sin salsas</span>
                     </label>
-                </div>
+                </fieldset>
 
-                <div class="custom-section required-section">
-                    <h4>Elige tu gaseosa incluida (obligatoria) <span class="required-asterisk">*</span></h4>
-                    <div id="drink-error" class="error-msg" style="display: none;">Por favor, selecciona una bebida.
-                    </div>
+                <fieldset class="custom-section required-section" id="drink-section">
+                    <legend>Elige tu gaseosa incluida <span class="required-asterisk" aria-hidden="true">*</span>
+                    </legend>
+                    <div id="drink-error" class="error-msg" role="alert" hidden><i
+                            class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> Selecciona una bebida para
+                        continuar.</div>
                     <label class="custom-radio">
                         <input type="radio" name="base_drink" value="Manzana Postobón">
                         <span>Manzana Postobón</span>
@@ -257,15 +286,15 @@
                         <input type="radio" name="base_drink" value="Naranja Hit">
                         <span>Naranja Hit</span>
                     </label>
-                </div>
+                </fieldset>
             </div>
 
             <!-- Step 2 -->
             <div class="modal-step" id="modal-step-2">
-                <p class="modal-subtitle">Paso 2: ¿Deseas agrandar tu combo?</p>
+                <p class="modal-subtitle">¿Deseas agrandar tu combo?</p>
 
-                <div class="custom-section">
-                    <h4>Tamaño de gaseosa</h4>
+                <fieldset class="custom-section">
+                    <legend>Tamaño de gaseosa</legend>
                     <label class="custom-radio upgrade-option">
                         <input type="radio" name="drink_size" value="250ml" data-price="0" checked>
                         <span>250ml <small class="included-tag">Incluida</small></span>
@@ -274,10 +303,10 @@
                         <input type="radio" name="drink_size" value="400ml" data-price="2000">
                         <span>400ml <small class="price-tag">+ $2.000</small></span>
                     </label>
-                </div>
+                </fieldset>
 
-                <div class="custom-section" id="fries-upgrade-section">
-                    <h4>Tamaño de papas</h4>
+                <fieldset class="custom-section" id="fries-upgrade-section">
+                    <legend>Tamaño de papas</legend>
                     <label class="custom-radio upgrade-option">
                         <input type="radio" name="fries_size" value="90g" data-price="0" checked>
                         <span>90g <small class="included-tag">Incluidas</small></span>
@@ -286,28 +315,28 @@
                         <input type="radio" name="fries_size" value="150g" data-price="3000">
                         <span>150g <small class="price-tag">+ $3.000</small></span>
                     </label>
-                </div>
+                </fieldset>
             </div>
         </div>
 
         <div class="modal-footer">
             <div id="modal-footer-step-1" class="footer-step active">
-                <button class="btn btn-primary full-width" id="btn-next-step">Siguiente <i
-                        class="fa-solid fa-arrow-right"></i></button>
+                <button class="btn btn-primary full-width" id="btn-next-step" type="button">Siguiente <i
+                        class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
             </div>
             <div id="modal-footer-step-2" class="footer-step">
-                <button class="btn btn-outline" id="btn-prev-step"><i class="fa-solid fa-arrow-left"></i>
-                    Volver</button>
-                <button class="btn btn-primary" id="btn-confirm-add">Agregar <span id="modal-total-price"></span> <i
-                        class="fa-solid fa-check"></i></button>
+                <button class="btn btn-outline" id="btn-prev-step" type="button"><i class="fa-solid fa-arrow-left"
+                        aria-hidden="true"></i> Volver</button>
+                <button class="btn btn-primary btn-grow" id="btn-confirm-add" type="button">Agregar · <span
+                        id="modal-total-price"></span></button>
             </div>
         </div>
     </div>
 
     <!-- Toast Component -->
-    <div class="toast" id="toast">
-        <i class="fa-solid fa-check-circle"></i>
-        <span>Producto agregado al carrito</span>
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <i class="fa-solid fa-check-circle" aria-hidden="true"></i>
+        <span id="toast-text">Producto agregado al carrito</span>
     </div>
 
     <!-- Custom JavaScript -->
